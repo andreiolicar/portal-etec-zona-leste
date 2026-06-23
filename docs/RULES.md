@@ -1,0 +1,32 @@
+# Regras de Desenvolvimento
+
+- Seguir as convencoes do Laravel.
+- Utilizar controllers para fluxos HTTP relevantes.
+- Utilizar models para entidades do dominio.
+- Utilizar migrations para alteracoes de banco de dados.
+- Utilizar Form Requests para formularios relevantes.
+- Utilizar Blade Templates.
+- Utilizar rotas nomeadas.
+- Nao colocar regras de negocio complexas nas views.
+- Evitar codigo duplicado.
+- Proteger rotas privadas com middleware `auth`.
+- Usar `@csrf` em formularios mutaveis.
+- Validar dados no backend.
+- Aplicar autorizacao no backend.
+- Impedir acesso cruzado entre alunos.
+- Nao confiar em IDs recebidos do navegador.
+- Nao excluir definitivamente alunos se isso apagar historico.
+- Preferir desativacao de conta quando houver historico associado.
+- Usar comentarios somente para explicar regras nao obvias.
+- Nao adicionar comentarios redundantes em todas as linhas.
+- Manter a interface responsiva.
+- Nao usar gradientes.
+- Nao usar bibliotecas sem necessidade.
+- Nao modificar o escopo sem autorizacao.
+- Nao declarar testes como aprovados sem executa-los.
+- Fazer mudancas pequenas e auditaveis.
+- Executar testes ao terminar cada etapa.
+- Manter cadastro publico desabilitado.
+- Nao trocar o Breeze por outra stack de autenticacao.
+- Nao remover protecao CSRF.
+- Preservar os requisitos academicos registrados em `docs/PROJECT.md`.
