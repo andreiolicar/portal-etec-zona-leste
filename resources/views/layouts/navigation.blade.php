@@ -18,6 +18,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Painel') }}
                     </x-nav-link>
+                    @if (Auth::user()->isProfessor())
+                        <x-nav-link :href="route('professor.students.index')" :active="request()->routeIs('professor.students.*') || request()->routeIs('professor.dashboard')">
+                            Alunos
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -68,6 +73,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Painel') }}
             </x-responsive-nav-link>
+            @if (Auth::user()->isProfessor())
+                <x-responsive-nav-link :href="route('professor.students.index')" :active="request()->routeIs('professor.students.*') || request()->routeIs('professor.dashboard')">
+                    Alunos
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

@@ -29,19 +29,23 @@ Criou a base Laravel 12, Breeze com Blade, SQLite, Home mínima, login, fallback
 
 ### Etapa 2 - Domínio, autorização e banco
 
-Criou:
+Criou repositório Git local, enums `UserRole` e `GradeConcept`, campos `role` e `is_active`, tabelas `courses`, `student_profiles` e `grades`, models, relacionamentos, factories, middlewares `active` e `role`, dashboards provisórios, seeder controlado do professor e testes de segurança/banco.
 
-- repositório Git local;
-- enums `UserRole` e `GradeConcept`;
-- campos `role` e `is_active` em `users`;
-- tabelas `courses`, `student_profiles` e `grades`;
-- models, relacionamentos e factories;
-- middlewares `active` e `role`;
-- dashboards provisórios de professor e aluno;
-- seeder controlado do professor;
-- testes de segurança e banco de dados.
+### Etapa 3 - Gerenciamento de alunos e notas
 
-O CRUD visual de alunos e notas ainda não foi implementado.
+Implementou:
+
+- `CourseSeeder` com cursos de desenvolvimento;
+- cadastro transacional de aluno e perfil acadêmico;
+- listagem, pesquisa, visualização e edição de alunos pelo professor;
+- redefinição de senha de aluno pelo professor;
+- ativação e desativação de conta de aluno;
+- cadastro e alteração de notas por bimestre;
+- painel do aluno com dados próprios e notas;
+- Form Requests para validação dos formulários;
+- testes de gerenciamento, autorização e preservação de dados.
+
+As páginas públicas finais de Cursos, Eventos e Formulário ainda não foram implementadas.
 
 ## Requisitos obrigatórios do projeto final
 
@@ -81,7 +85,7 @@ Removido/desabilitado:
 - edição do perfil padrão;
 - exclusão da própria conta.
 
-Visitantes não podem criar contas. O professor é criado por seeder controlado. Alunos serão criados futuramente apenas por professor autenticado.
+Visitantes não podem criar contas. O professor é criado por seeder controlado. Alunos são criados apenas por professor autenticado.
 
 ## Perfis
 
@@ -94,7 +98,7 @@ Esses valores são representados por `App\Enums\UserRole`.
 
 ### Professor
 
-O professor poderá futuramente:
+O professor pode:
 
 - acessar painel administrativo;
 - cadastrar alunos;
@@ -109,7 +113,7 @@ O professor poderá futuramente:
 
 ### Aluno
 
-O aluno poderá futuramente:
+O aluno pode:
 
 - entrar utilizando conta criada pelo professor;
 - visualizar seu próprio perfil;
@@ -119,77 +123,35 @@ O aluno poderá futuramente:
 - visualizar suas notas;
 - visualizar o conceito de cada bimestre.
 
-O aluno não poderá criar usuários, acessar painel do professor, editar notas, visualizar dados de outro aluno, alterar a URL para acessar registros de terceiros ou usar funções administrativas.
+O aluno não pode criar usuários, acessar painel do professor, editar notas, visualizar dados de outro aluno, alterar a URL para acessar registros de terceiros ou usar funções administrativas.
 
 ## Modelagem implementada
 
 ### Tabela `users`
 
-Campos principais:
-
-- `id`
-- `name`
-- `email`
-- `password`
-- `role`
-- `is_active`
-- timestamps
+Campos principais: `id`, `name`, `email`, `password`, `role`, `is_active` e timestamps.
 
 `role` aceita `professor` ou `aluno`. O padrão seguro é `aluno`. `is_active` é booleano com padrão `true`.
 
 ### Tabela `courses`
 
-Campos:
-
-- `id`
-- `name`
-- `slug`
-- `description`
-- `is_active`
-- timestamps
+Campos: `id`, `name`, `slug`, `description`, `is_active` e timestamps.
 
 `slug` é único. Cursos não devem ser apagados quando houver alunos associados.
 
 ### Tabela `student_profiles`
 
-Campos:
+Campos: `id`, `user_id`, `course_id`, `rm`, `class_name` e timestamps.
 
-- `id`
-- `user_id`
-- `course_id`
-- `rm`
-- `class_name`
-- timestamps
+Regras: `user_id` é único, `course_id` referencia `courses`, `rm` é único, exclusões usam restrição para preservar histórico e cada usuário aluno pode ter no máximo um perfil acadêmico.
 
-Regras:
-
-- `user_id` é único;
-- `course_id` referencia `courses`;
-- `rm` é único;
-- exclusões usam restrição para preservar histórico;
-- cada usuário aluno pode ter no máximo um perfil acadêmico.
-
-O banco não verifica sozinho se `user_id` pertence a um usuário com role `aluno`; essa regra deve ser garantida pela aplicação.
+O banco não verifica sozinho se `user_id` pertence a um usuário com role `aluno`; essa regra é garantida pela aplicação.
 
 ### Tabela `grades`
 
-Campos:
+Campos: `id`, `student_profile_id`, `professor_id`, `bimester`, `concept`, `observation` e timestamps.
 
-- `id`
-- `student_profile_id`
-- `professor_id`
-- `bimester`
-- `concept`
-- `observation`
-- timestamps
-
-Regras:
-
-- bimestre entre 1 e 4;
-- conceito entre `I`, `R`, `B` e `MB`;
-- restrição única entre `student_profile_id` e `bimester`;
-- professor responsável fica registrado;
-- exclusões usam restrição para preservar histórico.
+Regras: bimestre entre 1 e 4, conceito entre `I`, `R`, `B` e `MB`, restrição única entre `student_profile_id` e `bimester`, registro do professor responsável e exclusões restritas para preservar histórico.
 
 ## Conceitos de nota
 
@@ -220,17 +182,26 @@ Não devem ser usadas notas numéricas nem conversão desnecessária dos conceit
 
 Autorização deve acontecer no backend; esconder botões na interface não é suficiente.
 
-## Dashboards provisórios
+## Dashboards e gerenciamento
 
 - `/dashboard`: redireciona professor para `professor.dashboard` e aluno para `aluno.dashboard`.
-- `/professor`: painel provisório do professor.
-- `/aluno`: painel provisório do aluno.
+- `/professor`: painel do professor com resumo, pesquisa e listagem de alunos.
+- `/professor/alunos`: gerenciamento de alunos.
+- `/aluno`: painel do aluno com dados próprios e notas.
 
-Essas telas ainda não são os dashboards finais.
+O professor não exclui alunos definitivamente; a interface usa ativação e desativação para preservar histórico.
 
-## Seeder do professor
+## Gerenciamento de alunos e notas
 
-O seeder `ProfessorSeeder` usa:
+O cadastro de aluno cria `users` e `student_profiles` dentro de transação. A role do aluno não é recebida do formulário e permanece definida pela aplicação como `aluno`.
+
+As notas são salvas por bimestre usando `App\Enums\GradeConcept`. Ao salvar novamente o mesmo bimestre, a aplicação atualiza a nota existente, mantendo a restrição única do banco como proteção adicional.
+
+## Seeders de desenvolvimento
+
+O `CourseSeeder` cria alguns cursos de desenvolvimento para uso local e testes. Essa lista não deve ser tratada como catálogo oficial completo.
+
+O `ProfessorSeeder` usa:
 
 ```env
 SEED_PROFESSOR_NAME="Professor ETEC"
@@ -244,13 +215,13 @@ Comando:
 php artisan migrate:fresh --seed
 ```
 
-O seeder é idempotente e usa `updateOrCreate`.
+Os seeders são idempotentes.
 
-## Segurança planejada
+## Segurança
 
 - Todas as áreas privadas devem utilizar middleware `auth`.
-- Rotas administrativas devem ser exclusivas do professor.
-- Rotas do aluno devem mostrar apenas dados do usuário autenticado.
+- Rotas administrativas são exclusivas do professor.
+- Rotas do aluno mostram apenas dados do usuário autenticado.
 - Contas desativadas não devem continuar acessando o sistema.
 - Senhas devem ser armazenadas apenas por hash.
 - Entradas devem ser validadas no backend.
@@ -264,8 +235,8 @@ O seeder é idempotente e usa `updateOrCreate`.
 - Eventos.
 - Formulário público validado e protegido por CSRF.
 - Login.
-- Painel final do professor.
-- Painel final do aluno.
+- Painel do professor.
+- Painel do aluno.
 - Fallback personalizada.
 
 ## Comentários no código

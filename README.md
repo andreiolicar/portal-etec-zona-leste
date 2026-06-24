@@ -6,7 +6,7 @@ Projeto acadêmico da disciplina PW3 para construção gradual de um portal inst
 
 O objetivo final é entregar um portal com páginas públicas, autenticação, áreas autenticadas para professor e aluno, e backend para gerenciamento e consulta de notas bimestrais por conceito.
 
-O CRUD visual de alunos e notas ainda não foi implementado. A Etapa 2 criou a fundação do domínio acadêmico, autorização por perfil e banco de dados.
+A Etapa 3 implementou o gerenciamento autenticado de alunos e notas. As páginas públicas finais de Cursos, Eventos e Formulário continuam pendentes.
 
 ## Stack
 
@@ -67,15 +67,17 @@ No Linux/macOS:
 touch database/database.sqlite
 ```
 
-Execute as migrations com o professor de desenvolvimento:
+Execute as migrations com os cursos de desenvolvimento e o professor local:
 
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-## Professor de desenvolvimento
+## Seeders de desenvolvimento
 
-O seeder usa variáveis do `.env`:
+O `CourseSeeder` cria cursos de desenvolvimento para permitir o cadastro local de alunos. Essa lista não representa a lista oficial completa da ETEC.
+
+O `ProfessorSeeder` usa variáveis do `.env`:
 
 ```env
 SEED_PROFESSOR_NAME="Professor ETEC"
@@ -143,11 +145,12 @@ Middlewares:
 - `role:professor`: permite apenas professor.
 - `role:aluno`: permite apenas aluno.
 
-Dashboards provisórios:
+Fluxos autenticados:
 
 - `/dashboard`: redireciona conforme a role autenticada.
-- `/professor`: painel provisório do professor.
-- `/aluno`: painel provisório do aluno.
+- `/professor`: painel do professor com resumo, pesquisa e listagem de alunos.
+- `/professor/alunos`: gerenciamento de alunos.
+- `/aluno`: painel do aluno com dados próprios e notas.
 
 ## Autenticação
 
@@ -166,7 +169,25 @@ Removido/desabilitado:
 - perfil padrão editável;
 - exclusão da própria conta.
 
-## Notas planejadas
+## Gerenciamento implementado
+
+Professor autenticado pode:
+
+- listar e pesquisar alunos por nome, e-mail ou RM;
+- cadastrar aluno com usuário e perfil acadêmico em transação;
+- visualizar e editar nome, e-mail, RM, curso e turma;
+- redefinir a senha do aluno;
+- ativar ou desativar conta de aluno;
+- cadastrar e alterar conceitos do 1º ao 4º bimestre.
+
+Aluno autenticado pode:
+
+- visualizar apenas seus dados acadêmicos;
+- visualizar situação da conta;
+- visualizar notas dos quatro bimestres;
+- consultar o significado de cada conceito.
+
+## Notas
 
 As notas são registradas por bimestre usando conceitos:
 
@@ -175,7 +196,7 @@ As notas são registradas por bimestre usando conceitos:
 - `B` - Bom
 - `MB` - Muito Bom
 
-Não serão usadas notas numéricas. A tabela `grades` possui restrição única para impedir duas notas do mesmo aluno no mesmo bimestre.
+Não são usadas notas numéricas. A tabela `grades` possui restrição única para impedir duas notas do mesmo aluno no mesmo bimestre. A tela do professor atualiza a nota existente quando o conceito de um bimestre é alterado.
 
 ## Estado atual
 
@@ -188,18 +209,14 @@ Implementado:
 - Controle de conta ativa.
 - Migrations do domínio acadêmico.
 - Models, factories e relacionamentos.
-- Seeder idempotente do professor.
+- Seeders idempotentes de cursos e professor.
 - Middlewares de autorização.
-- Dashboards provisórios.
-- Testes de autenticação, autorização, conta inativa, banco e seeder.
+- Gerenciamento de alunos e notas.
+- Dashboard do aluno para consulta dos próprios dados.
+- Testes de autenticação, autorização, conta inativa, banco, seeder, alunos e notas.
 
 Ainda pendente:
 
-- CRUD visual de alunos.
-- Dashboard final do professor.
-- Dashboard final do aluno.
-- Lançamento visual de notas.
-- Edição visual de notas.
 - Páginas finais de Cursos, Eventos e Formulário.
 - Conteúdo institucional final.
 - Screenshots das views finais.

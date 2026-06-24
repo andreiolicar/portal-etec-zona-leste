@@ -34,4 +34,9 @@
 - Não remover proteção CSRF.
 - Usar `App\Enums\UserRole` e `App\Enums\GradeConcept` em vez de strings mágicas repetidas.
 - Proteger rotas por role no backend com middleware, policy ou regra equivalente.
+- Criar aluno e perfil acadêmico em transação.
+- Não permitir alteração de `role` pelos formulários do professor.
+- Não desativar a própria conta do professor pelas telas de alunos.
+- Atualizar nota existente quando o professor salvar novamente o mesmo bimestre.
+- Manter o aluno restrito aos próprios dados e notas.
 - Preservar os requisitos acadêmicos registrados em `docs/PROJECT.md`.
