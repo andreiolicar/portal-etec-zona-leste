@@ -22,6 +22,9 @@
                         <x-nav-link :href="route('professor.students.index')" :active="request()->routeIs('professor.students.*') || request()->routeIs('professor.dashboard')">
                             Alunos
                         </x-nav-link>
+                        <x-nav-link :href="route('professor.contact-messages.index')" :active="request()->routeIs('professor.contact-messages.*')">
+                            Mensagens
+                        </x-nav-link>
                     @endif
                 </div>
             </div>
@@ -76,6 +79,9 @@
             @if (Auth::user()->isProfessor())
                 <x-responsive-nav-link :href="route('professor.students.index')" :active="request()->routeIs('professor.students.*') || request()->routeIs('professor.dashboard')">
                     Alunos
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('professor.contact-messages.index')" :active="request()->routeIs('professor.contact-messages.*')">
+                    Mensagens
                 </x-responsive-nav-link>
             @endif
         </div>

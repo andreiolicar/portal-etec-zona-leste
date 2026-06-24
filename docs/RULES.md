@@ -39,4 +39,7 @@
 - Não desativar a própria conta do professor pelas telas de alunos.
 - Atualizar nota existente quando o professor salvar novamente o mesmo bimestre.
 - Manter o aluno restrito aos próprios dados e notas.
+- Renderizar dados enviados por visitantes com escape do Blade.
+- Não enviar e-mail nem integrar serviço externo pelo formulário público.
+- Mostrar apenas cursos ativos e eventos publicados nas páginas públicas.
 - Preservar os requisitos acadêmicos registrados em `docs/PROJECT.md`.

@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_home_page_returns_a_successful_response(): void
     {
         $response = $this->get('/');
@@ -21,7 +24,7 @@ class ExampleTest extends TestCase
 
         $response
             ->assertNotFound()
-            ->assertSee('Pagina nao encontrada');
+            ->assertSee('Página não encontrada');
     }
 
     public function test_guest_cannot_access_protected_dashboard(): void

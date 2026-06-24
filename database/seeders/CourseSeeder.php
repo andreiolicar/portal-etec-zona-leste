@@ -7,15 +7,24 @@ use Illuminate\Database\Seeder;
 
 class CourseSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $courses = [
-            ['name' => 'Desenvolvimento de Sistemas', 'slug' => 'desenvolvimento-de-sistemas'],
-            ['name' => 'Administração', 'slug' => 'administracao'],
-            ['name' => 'Logística', 'slug' => 'logistica'],
+            [
+                'name' => 'Desenvolvimento de Sistemas',
+                'slug' => 'desenvolvimento-de-sistemas',
+                'description' => 'Curso demonstrativo voltado a lógica de programação, desenvolvimento web, banco de dados e construção de sistemas.',
+            ],
+            [
+                'name' => 'Administração',
+                'slug' => 'administracao',
+                'description' => 'Curso demonstrativo voltado a organização, processos administrativos, gestão e rotinas de apoio empresarial.',
+            ],
+            [
+                'name' => 'Logística',
+                'slug' => 'logistica',
+                'description' => 'Curso demonstrativo voltado a planejamento, transporte, armazenagem e controle de fluxos operacionais.',
+            ],
         ];
 
         foreach ($courses as $course) {
@@ -23,7 +32,7 @@ class CourseSeeder extends Seeder
                 ['slug' => $course['slug']],
                 [
                     'name' => $course['name'],
-                    'description' => 'Curso de desenvolvimento para testes locais do portal.',
+                    'description' => $course['description'],
                     'is_active' => true,
                 ],
             );

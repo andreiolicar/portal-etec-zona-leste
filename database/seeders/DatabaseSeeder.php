@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             CourseSeeder::class,
+            EventSeeder::class,
             ProfessorSeeder::class,
         ]);
     }

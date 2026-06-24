@@ -2,14 +2,21 @@
 
 use App\Http\Controllers\Aluno\DashboardController as AlunoDashboardController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Professor\ContactMessageController;
 use App\Http\Controllers\Professor\StudentController;
 use App\Http\Controllers\Professor\StudentGradeController;
 use App\Http\Controllers\Professor\StudentPasswordController;
+use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\Public\CourseController;
+use App\Http\Controllers\Public\EventController;
+use App\Http\Controllers\Public\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', HomeController::class)->name('home');
+Route::get('/cursos', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/eventos', [EventController::class, 'index'])->name('events.index');
+Route::get('/formulario', [ContactController::class, 'create'])->name('contact.create');
+Route::post('/formulario', [ContactController::class, 'store'])->name('contact.store');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'active'])
@@ -30,6 +37,7 @@ Route::middleware(['auth', 'active', 'role:professor'])
         Route::put('/alunos/{studentProfile}/senha', [StudentPasswordController::class, 'update'])->name('students.password.update');
         Route::patch('/alunos/{studentProfile}/situacao', [StudentController::class, 'updateStatus'])->name('students.status.update');
         Route::put('/alunos/{studentProfile}/notas/{bimester}', [StudentGradeController::class, 'store'])->name('students.grades.store');
+        Route::get('/mensagens', [ContactMessageController::class, 'index'])->name('contact-messages.index');
     });
 
 Route::middleware(['auth', 'active', 'role:aluno'])

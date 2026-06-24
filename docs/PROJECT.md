@@ -29,23 +29,29 @@ Criou a base Laravel 12, Breeze com Blade, SQLite, Home mínima, login, fallback
 
 ### Etapa 2 - Domínio, autorização e banco
 
-Criou repositório Git local, enums `UserRole` e `GradeConcept`, campos `role` e `is_active`, tabelas `courses`, `student_profiles` e `grades`, models, relacionamentos, factories, middlewares `active` e `role`, dashboards provisórios, seeder controlado do professor e testes de segurança/banco.
+Criou enums, campos `role` e `is_active`, tabelas acadêmicas, models, relacionamentos, factories, middlewares `active` e `role`, dashboards provisórios, professor por seeder e testes de segurança/banco.
 
 ### Etapa 3 - Gerenciamento de alunos e notas
 
+Implementou cadastro transacional de aluno e perfil acadêmico, listagem, pesquisa, visualização, edição, redefinição de senha, ativação/desativação, notas bimestrais e painel do aluno.
+
+### Etapa 4 - Páginas públicas e formulário
+
 Implementou:
 
-- `CourseSeeder` com cursos de desenvolvimento;
-- cadastro transacional de aluno e perfil acadêmico;
-- listagem, pesquisa, visualização e edição de alunos pelo professor;
-- redefinição de senha de aluno pelo professor;
-- ativação e desativação de conta de aluno;
-- cadastro e alteração de notas por bimestre;
-- painel do aluno com dados próprios e notas;
-- Form Requests para validação dos formulários;
-- testes de gerenciamento, autorização e preservação de dados.
+- layout público reutilizável;
+- Home institucional;
+- página Cursos com cursos ativos do banco;
+- página Eventos com eventos publicados ordenados por data;
+- formulário público com validação, CSRF e persistência;
+- tabela `events`;
+- tabela `contact_messages`;
+- consulta protegida de mensagens recebidas pelo professor;
+- fallback 404 com o layout público;
+- seeders demonstrativos de cursos e eventos;
+- testes das páginas públicas, formulário, autorização e regressões.
 
-As páginas públicas finais de Cursos, Eventos e Formulário ainda não foram implementadas.
+Os dados de cursos e eventos são demonstrativos do projeto acadêmico e não representam catálogo ou agenda oficial.
 
 ## Requisitos obrigatórios do projeto final
 
@@ -70,22 +76,9 @@ As páginas públicas finais de Cursos, Eventos e Formulário ainda não foram i
 
 O projeto utiliza Laravel Breeze com Blade.
 
-Mantido:
+Mantido: login, logout, autenticação por sessão, proteção CSRF e confirmação de senha autenticada.
 
-- login;
-- logout;
-- autenticação por sessão;
-- proteção CSRF;
-- confirmação de senha autenticada.
-
-Removido/desabilitado:
-
-- cadastro público;
-- recuperação pública de senha;
-- edição do perfil padrão;
-- exclusão da própria conta.
-
-Visitantes não podem criar contas. O professor é criado por seeder controlado. Alunos são criados apenas por professor autenticado.
+Removido/desabilitado: cadastro público, recuperação pública de senha, edição do perfil padrão e exclusão da própria conta.
 
 ## Perfis
 
@@ -96,34 +89,7 @@ Valores de domínio:
 
 Esses valores são representados por `App\Enums\UserRole`.
 
-### Professor
-
-O professor pode:
-
-- acessar painel administrativo;
-- cadastrar alunos;
-- editar dados dos alunos;
-- criar a senha inicial do aluno;
-- redefinir a senha do aluno;
-- visualizar alunos cadastrados;
-- desativar uma conta de aluno;
-- atribuir notas bimestrais;
-- alterar notas;
-- visualizar histórico de notas de cada aluno.
-
-### Aluno
-
-O aluno pode:
-
-- entrar utilizando conta criada pelo professor;
-- visualizar seu próprio perfil;
-- visualizar seu RM;
-- visualizar seu curso;
-- visualizar sua turma;
-- visualizar suas notas;
-- visualizar o conceito de cada bimestre.
-
-O aluno não pode criar usuários, acessar painel do professor, editar notas, visualizar dados de outro aluno, alterar a URL para acessar registros de terceiros ou usar funções administrativas.
+O professor gerencia alunos, senhas, situação da conta, notas e mensagens recebidas. O aluno visualiza somente seus próprios dados acadêmicos e notas.
 
 ## Modelagem implementada
 
@@ -131,27 +97,25 @@ O aluno não pode criar usuários, acessar painel do professor, editar notas, vi
 
 Campos principais: `id`, `name`, `email`, `password`, `role`, `is_active` e timestamps.
 
-`role` aceita `professor` ou `aluno`. O padrão seguro é `aluno`. `is_active` é booleano com padrão `true`.
-
 ### Tabela `courses`
 
-Campos: `id`, `name`, `slug`, `description`, `is_active` e timestamps.
-
-`slug` é único. Cursos não devem ser apagados quando houver alunos associados.
+Campos: `id`, `name`, `slug`, `description`, `is_active` e timestamps. A página pública mostra apenas cursos ativos.
 
 ### Tabela `student_profiles`
 
 Campos: `id`, `user_id`, `course_id`, `rm`, `class_name` e timestamps.
 
-Regras: `user_id` é único, `course_id` referencia `courses`, `rm` é único, exclusões usam restrição para preservar histórico e cada usuário aluno pode ter no máximo um perfil acadêmico.
-
-O banco não verifica sozinho se `user_id` pertence a um usuário com role `aluno`; essa regra é garantida pela aplicação.
-
 ### Tabela `grades`
 
 Campos: `id`, `student_profile_id`, `professor_id`, `bimester`, `concept`, `observation` e timestamps.
 
-Regras: bimestre entre 1 e 4, conceito entre `I`, `R`, `B` e `MB`, restrição única entre `student_profile_id` e `bimester`, registro do professor responsável e exclusões restritas para preservar histórico.
+### Tabela `events`
+
+Campos: `id`, `title`, `slug`, `description`, `location`, `starts_at`, `ends_at`, `is_published` e timestamps. A página pública mostra apenas eventos publicados.
+
+### Tabela `contact_messages`
+
+Campos: `id`, `name`, `email`, `subject`, `message` e timestamps. As mensagens são criadas pelo formulário público e consultadas apenas por professor autenticado.
 
 ## Conceitos de nota
 
@@ -164,80 +128,34 @@ Enum `App\Enums\GradeConcept`:
 
 Não devem ser usadas notas numéricas nem conversão desnecessária dos conceitos para números.
 
-## Relacionamentos
+## Rotas principais
 
-- `User::studentProfile()`
-- `User::gradesGiven()`
-- `Course::studentProfiles()`
-- `StudentProfile::user()`
-- `StudentProfile::course()`
-- `StudentProfile::grades()`
-- `Grade::studentProfile()`
-- `Grade::professor()`
+Públicas:
 
-## Middlewares
+- `/`
+- `/cursos`
+- `/eventos`
+- `/formulario`
 
-- `active`: encerra a sessão quando uma conta autenticada está inativa, invalida a sessão, regenera o token CSRF e redireciona para login com mensagem adequada.
-- `role:{perfil}`: bloqueia com HTTP 403 quando o usuário não possui a role exigida.
+Autenticadas:
 
-Autorização deve acontecer no backend; esconder botões na interface não é suficiente.
-
-## Dashboards e gerenciamento
-
-- `/dashboard`: redireciona professor para `professor.dashboard` e aluno para `aluno.dashboard`.
-- `/professor`: painel do professor com resumo, pesquisa e listagem de alunos.
-- `/professor/alunos`: gerenciamento de alunos.
-- `/aluno`: painel do aluno com dados próprios e notas.
-
-O professor não exclui alunos definitivamente; a interface usa ativação e desativação para preservar histórico.
-
-## Gerenciamento de alunos e notas
-
-O cadastro de aluno cria `users` e `student_profiles` dentro de transação. A role do aluno não é recebida do formulário e permanece definida pela aplicação como `aluno`.
-
-As notas são salvas por bimestre usando `App\Enums\GradeConcept`. Ao salvar novamente o mesmo bimestre, a aplicação atualiza a nota existente, mantendo a restrição única do banco como proteção adicional.
-
-## Seeders de desenvolvimento
-
-O `CourseSeeder` cria alguns cursos de desenvolvimento para uso local e testes. Essa lista não deve ser tratada como catálogo oficial completo.
-
-O `ProfessorSeeder` usa:
-
-```env
-SEED_PROFESSOR_NAME="Professor ETEC"
-SEED_PROFESSOR_EMAIL=professor@etec.local
-SEED_PROFESSOR_PASSWORD=alterar-senha
-```
-
-Comando:
-
-```bash
-php artisan migrate:fresh --seed
-```
-
-Os seeders são idempotentes.
+- `/dashboard`
+- `/professor`
+- `/professor/alunos`
+- `/professor/mensagens`
+- `/aluno`
 
 ## Segurança
 
-- Todas as áreas privadas devem utilizar middleware `auth`.
+- Todas as áreas privadas usam middleware `auth`.
 - Rotas administrativas são exclusivas do professor.
 - Rotas do aluno mostram apenas dados do usuário autenticado.
-- Contas desativadas não devem continuar acessando o sistema.
-- Senhas devem ser armazenadas apenas por hash.
-- Entradas devem ser validadas no backend.
-- Formulários mutáveis devem utilizar proteção CSRF.
+- Contas desativadas não continuam acessando o sistema.
+- Senhas são armazenadas apenas por hash.
+- Entradas são validadas no backend.
+- Formulários mutáveis usam proteção CSRF.
 - IDs enviados pelo navegador não devem ser considerados confiáveis.
-
-## Views futuras
-
-- Home institucional.
-- Cursos.
-- Eventos.
-- Formulário público validado e protegido por CSRF.
-- Login.
-- Painel do professor.
-- Painel do aluno.
-- Fallback personalizada.
+- Mensagens de contato são renderizadas com escape padrão do Blade.
 
 ## Comentários no código
 

@@ -4,7 +4,7 @@
 
 Projeto acadêmico da disciplina PW3 para construir, em etapas, um portal institucional da ETEC Zona Leste com Laravel.
 
-O projeto possui fundação técnica, domínio acadêmico, autorização por perfil, controle de conta ativa, gerenciamento de alunos/notas e testes de segurança/banco.
+O projeto possui fundação técnica, domínio acadêmico, autorização por perfil, controle de conta ativa, gerenciamento de alunos/notas, páginas públicas, formulário público persistido e testes de segurança/banco.
 
 ## Stack
 
@@ -37,12 +37,6 @@ Não substituir por React, Vue, Inertia, Livewire, Bootstrap, Docker, MySQL, Pos
 - `docs/PROJECT.md` para requisitos e planejamento.
 - `docs/RULES.md` para regras de desenvolvimento.
 
-## Referências obrigatórias
-
-- Leia `docs/PROJECT.md` antes de avançar escopo.
-- Leia `docs/RULES.md` antes de alterar código.
-- Preserve os requisitos acadêmicos do projeto.
-
 ## Comandos principais
 
 ```bash
@@ -69,7 +63,7 @@ vendor\bin\pint
 - Não remover proteção CSRF.
 - Não criar dependências desnecessárias.
 - Não avançar além do escopo solicitado pelo usuário.
-- Não implementar páginas públicas finais de Cursos, Eventos ou Formulário sem nova instrução.
 - Não permitir exclusão definitiva de alunos pelas telas administrativas.
+- Não transformar dados demonstrativos de cursos/eventos em afirmações oficiais.
 - Não versionar `.env`, `vendor`, `node_modules`, logs, caches, tokens, chaves, SQLite local ou credenciais.
 - Não fazer push, publicar remoto, compactar ou criar ZIP sem autorização explícita.

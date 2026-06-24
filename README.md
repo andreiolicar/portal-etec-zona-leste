@@ -6,7 +6,7 @@ Projeto acadêmico da disciplina PW3 para construção gradual de um portal inst
 
 O objetivo final é entregar um portal com páginas públicas, autenticação, áreas autenticadas para professor e aluno, e backend para gerenciamento e consulta de notas bimestrais por conceito.
 
-A Etapa 3 implementou o gerenciamento autenticado de alunos e notas. As páginas públicas finais de Cursos, Eventos e Formulário continuam pendentes.
+A Etapa 4 concluiu as páginas públicas obrigatórias, o formulário público com persistência e a área protegida de mensagens para professor.
 
 ## Stack
 
@@ -21,15 +21,6 @@ A Etapa 3 implementou o gerenciamento autenticado de alunos e notas. As páginas
 - PHPUnit
 
 Não fazem parte desta stack: React, Vue, Inertia, Livewire, Docker, Sail como ambiente obrigatório, MySQL, PostgreSQL, Bootstrap ou autenticação externa.
-
-## Requisitos locais
-
-- PHP 8.2+
-- Composer
-- Node.js
-- npm
-- Git
-- Extensões PHP necessárias ao Laravel e SQLite, incluindo `PDO`, `pdo_sqlite`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype` e `fileinfo`.
 
 ## Instalação
 
@@ -67,7 +58,7 @@ No Linux/macOS:
 touch database/database.sqlite
 ```
 
-Execute as migrations com os cursos de desenvolvimento e o professor local:
+Execute as migrations e seeders:
 
 ```bash
 php artisan migrate:fresh --seed
@@ -75,7 +66,7 @@ php artisan migrate:fresh --seed
 
 ## Seeders de desenvolvimento
 
-O `CourseSeeder` cria cursos de desenvolvimento para permitir o cadastro local de alunos. Essa lista não representa a lista oficial completa da ETEC.
+O `CourseSeeder` cria cursos demonstrativos para permitir o cadastro local de alunos e a página pública de cursos. O `EventSeeder` cria eventos demonstrativos publicados e não publicados. Esses dados não representam catálogo ou agenda oficial.
 
 O `ProfessorSeeder` usa variáveis do `.env`:
 
@@ -85,7 +76,7 @@ SEED_PROFESSOR_EMAIL=professor@etec.local
 SEED_PROFESSOR_PASSWORD=alterar-senha
 ```
 
-Essas credenciais são apenas para ambiente local de desenvolvimento. Não use dados pessoais reais.
+Essas credenciais são apenas para ambiente local de desenvolvimento.
 
 ## Execução
 
@@ -94,7 +85,7 @@ php artisan serve
 npm run dev
 ```
 
-Build de produção dos assets:
+Build de produção:
 
 ```bash
 npm run build
@@ -121,10 +112,12 @@ Enums:
 
 Tabelas:
 
-- `users`: recebeu `role` e `is_active`
+- `users`
 - `courses`
 - `student_profiles`
 - `grades`
+- `events`
+- `contact_messages`
 
 Relacionamentos principais:
 
@@ -137,22 +130,31 @@ Relacionamentos principais:
 - `Grade::studentProfile()`
 - `Grade::professor()`
 
-## Autorização
+## Páginas públicas
 
-Middlewares:
+- `/`: Home institucional.
+- `/cursos`: lista cursos ativos do banco.
+- `/eventos`: lista apenas eventos publicados, ordenados por data.
+- `/formulario`: formulário público de contato/interesse com CSRF, validação e persistência.
+- fallback 404: página personalizada sem expor informações internas.
 
-- `active`: encerra a sessão de usuário inativo e redireciona para login.
-- `role:professor`: permite apenas professor.
-- `role:aluno`: permite apenas aluno.
+O layout público usa Blade e Tailwind CSS, com identidade visual em vermelho, branco, cinza e tons escuros.
 
-Fluxos autenticados:
+## Área autenticada
 
-- `/dashboard`: redireciona conforme a role autenticada.
-- `/professor`: painel do professor com resumo, pesquisa e listagem de alunos.
-- `/professor/alunos`: gerenciamento de alunos.
-- `/aluno`: painel do aluno com dados próprios e notas.
+Professor:
 
-## Autenticação
+- gerencia alunos;
+- redefine senhas;
+- ativa e desativa contas;
+- cadastra e altera notas;
+- consulta mensagens recebidas pelo formulário público em `/professor/mensagens`.
+
+Aluno:
+
+- consulta apenas seus próprios dados acadêmicos e notas.
+
+## Autenticação e segurança
 
 Mantido:
 
@@ -160,7 +162,7 @@ Mantido:
 - logout;
 - sessão;
 - CSRF;
-- confirmação de senha autenticada do Breeze.
+- middlewares `auth`, `active` e `role`.
 
 Removido/desabilitado:
 
@@ -169,23 +171,7 @@ Removido/desabilitado:
 - perfil padrão editável;
 - exclusão da própria conta.
 
-## Gerenciamento implementado
-
-Professor autenticado pode:
-
-- listar e pesquisar alunos por nome, e-mail ou RM;
-- cadastrar aluno com usuário e perfil acadêmico em transação;
-- visualizar e editar nome, e-mail, RM, curso e turma;
-- redefinir a senha do aluno;
-- ativar ou desativar conta de aluno;
-- cadastrar e alterar conceitos do 1º ao 4º bimestre.
-
-Aluno autenticado pode:
-
-- visualizar apenas seus dados acadêmicos;
-- visualizar situação da conta;
-- visualizar notas dos quatro bimestres;
-- consultar o significado de cada conceito.
+Mensagens recebidas são acessíveis somente por professor. Dados enviados por visitantes são renderizados com escape padrão do Blade.
 
 ## Notas
 
@@ -196,28 +182,24 @@ As notas são registradas por bimestre usando conceitos:
 - `B` - Bom
 - `MB` - Muito Bom
 
-Não são usadas notas numéricas. A tabela `grades` possui restrição única para impedir duas notas do mesmo aluno no mesmo bimestre. A tela do professor atualiza a nota existente quando o conceito de um bimestre é alterado.
+Não são usadas notas numéricas. A tabela `grades` possui restrição única para impedir duas notas do mesmo aluno no mesmo bimestre.
 
 ## Estado atual
 
 Implementado:
 
-- Laravel 12 com Breeze Blade.
+- Fundação Laravel 12 com Breeze Blade.
 - SQLite configurado.
-- Git local inicializado.
 - Roles `professor` e `aluno`.
 - Controle de conta ativa.
-- Migrations do domínio acadêmico.
-- Models, factories e relacionamentos.
-- Seeders idempotentes de cursos e professor.
-- Middlewares de autorização.
 - Gerenciamento de alunos e notas.
-- Dashboard do aluno para consulta dos próprios dados.
-- Testes de autenticação, autorização, conta inativa, banco, seeder, alunos e notas.
+- Páginas públicas Home, Cursos, Eventos e Formulário.
+- Formulário público com persistência em `contact_messages`.
+- Consulta protegida de mensagens para professor.
+- Testes de autenticação, autorização, banco, alunos, notas e páginas públicas.
 
 Ainda pendente:
 
-- Páginas finais de Cursos, Eventos e Formulário.
-- Conteúdo institucional final.
+- Revisão visual final.
 - Screenshots das views finais.
 - Publicação posterior no GitHub sem compactar o projeto.
