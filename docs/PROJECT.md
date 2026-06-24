@@ -2,9 +2,9 @@
 
 ## Contexto
 
-Projeto academico da disciplina PW3 com prazo informado para 27/06/2026.
+Projeto acadêmico da disciplina PW3 com prazo informado para 27/06/2026.
 
-O objetivo geral e construir um site institucional da ETEC Zona Leste utilizando Laravel, com paginas publicas, autenticacao, areas autenticadas para professor e aluno, e backend para gerenciamento e consulta de notas.
+O objetivo geral é construir um site institucional da ETEC Zona Leste utilizando Laravel, com páginas públicas, autenticação, áreas autenticadas para professor e aluno, e backend para gerenciamento e consulta de notas.
 
 ## Tecnologias
 
@@ -19,66 +19,83 @@ O objetivo geral e construir um site institucional da ETEC Zona Leste utilizando
 - Eloquent ORM
 - PHPUnit
 
-Nao devem ser utilizados React, Vue, Inertia, Livewire, Docker, Laravel Sail como ambiente obrigatorio, MySQL, PostgreSQL, Bootstrap, autenticacao externa ou APIs desnecessarias.
+Não devem ser utilizados React, Vue, Inertia, Livewire, Docker, Laravel Sail como ambiente obrigatório, MySQL, PostgreSQL, Bootstrap, autenticação externa ou APIs desnecessárias.
 
-## Requisitos obrigatorios do projeto final
+## Escopo por etapas
+
+### Etapa 1 - Fundação técnica
+
+Criou a base Laravel 12, Breeze com Blade, SQLite, Home mínima, login, fallback 404, documentação inicial e testes mínimos.
+
+### Etapa 2 - Domínio, autorização e banco
+
+Criou:
+
+- repositório Git local;
+- enums `UserRole` e `GradeConcept`;
+- campos `role` e `is_active` em `users`;
+- tabelas `courses`, `student_profiles` e `grades`;
+- models, relacionamentos e factories;
+- middlewares `active` e `role`;
+- dashboards provisórios de professor e aluno;
+- seeder controlado do professor;
+- testes de segurança e banco de dados.
+
+O CRUD visual de alunos e notas ainda não foi implementado.
+
+## Requisitos obrigatórios do projeto final
 
 - View Home
 - View Cursos
 - View Eventos
-- View Formulario
+- View Formulário
 - Login com Laravel Breeze
-- Area autenticada para professor
-- Area autenticada para aluno
+- Área autenticada para professor
+- Área autenticada para aluno
 - Backend para gerenciamento e consulta de notas
 - Migrations
-- Protecao CSRF
+- Proteção CSRF
 - Rota fallback
-- Comentarios uteis no algoritmo
+- Comentários úteis no algoritmo
 - README completo e elaborado
 - README com imagens das views finais
-- Publicacao posterior no GitHub
+- Publicação posterior no GitHub
 - Entrega sem compactar o projeto
 
-## Escopo por etapas
-
-### Etapa 1 - Fundacao tecnica
-
-Esta etapa criou somente a base tecnica do projeto:
-
-- aplicacao Laravel 12;
-- Breeze com Blade;
-- SQLite;
-- configuracao local do nome, locale e timezone;
-- login preservado;
-- cadastro publico removido;
-- Home minima;
-- dashboard autenticado basico;
-- fallback 404 simples;
-- documentacao inicial;
-- testes minimos.
-
-Nao foram implementados nesta etapa os modulos finais de alunos, perfis academicos, cursos, eventos, formulario publico final, dashboards finais ou notas.
-
-### Etapas futuras
-
-As proximas etapas deverao implementar a modelagem planejada, autorizacao por perfil, dashboards, CRUD de alunos, lancamento de notas, paginas publicas finais, README com imagens e publicacao posterior no GitHub.
-
-## Autenticacao
+## Autenticação
 
 O projeto utiliza Laravel Breeze com Blade.
 
-O cadastro publico nao deve existir. Visitantes nao podem criar contas. O professor sera criado futuramente por seeder controlado. Alunos serao criados futuramente apenas por professor autenticado.
+Mantido:
 
-O login deve permanecer disponivel. Logout, recuperacao de senha, confirmacao de senha e edicao basica de perfil devem ser preservados conforme a instalacao do Breeze, salvo ajuste futuro justificado.
+- login;
+- logout;
+- autenticação por sessão;
+- proteção CSRF;
+- confirmação de senha autenticada.
 
-## Perfis futuros
+Removido/desabilitado:
+
+- cadastro público;
+- recuperação pública de senha;
+- edição do perfil padrão;
+- exclusão da própria conta.
+
+Visitantes não podem criar contas. O professor é criado por seeder controlado. Alunos serão criados futuramente apenas por professor autenticado.
+
+## Perfis
+
+Valores de domínio:
+
+- `professor`
+- `aluno`
+
+Esses valores são representados por `App\Enums\UserRole`.
 
 ### Professor
 
-O professor podera futuramente:
+O professor poderá futuramente:
 
-- entrar no sistema;
 - acessar painel administrativo;
 - cadastrar alunos;
 - editar dados dos alunos;
@@ -88,55 +105,27 @@ O professor podera futuramente:
 - desativar uma conta de aluno;
 - atribuir notas bimestrais;
 - alterar notas;
-- visualizar historico de notas de cada aluno.
+- visualizar histórico de notas de cada aluno.
 
 ### Aluno
 
-O aluno podera futuramente:
+O aluno poderá futuramente:
 
 - entrar utilizando conta criada pelo professor;
-- visualizar seu proprio perfil;
+- visualizar seu próprio perfil;
 - visualizar seu RM;
 - visualizar seu curso;
 - visualizar sua turma;
 - visualizar suas notas;
 - visualizar o conceito de cada bimestre.
 
-O aluno nao podera criar usuarios, acessar painel do professor, editar notas, visualizar dados de outro aluno, alterar a URL para acessar registros de terceiros ou usar funcoes administrativas.
+O aluno não poderá criar usuários, acessar painel do professor, editar notas, visualizar dados de outro aluno, alterar a URL para acessar registros de terceiros ou usar funções administrativas.
 
-## Fluxo planejado de criacao de alunos
-
-1. Professor autenticado acessa o painel administrativo.
-2. Professor cadastra os dados do aluno.
-3. Sistema cria a conta do aluno e seu perfil academico.
-4. Professor define ou redefine senha inicial quando necessario.
-5. Aluno acessa somente sua propria area autenticada.
-
-## Regras das notas bimestrais
-
-As notas serao dadas por bimestre e representadas por conceitos:
-
-- `I` - Insuficiente
-- `R` - Regular
-- `B` - Bom
-- `MB` - Muito Bom
-
-Bimestres permitidos:
-
-- 1o bimestre
-- 2o bimestre
-- 3o bimestre
-- 4o bimestre
-
-Cada aluno podera ter no maximo uma nota por bimestre. A implementacao futura devera proteger essa regra na validacao, no banco de dados e por restricao unica entre aluno e bimestre.
-
-Nao devem ser usadas notas numericas nem conversao desnecessaria dos conceitos para numeros.
-
-## Modelagem planejada
+## Modelagem implementada
 
 ### Tabela `users`
 
-Campos futuros:
+Campos principais:
 
 - `id`
 - `name`
@@ -146,77 +135,143 @@ Campos futuros:
 - `is_active`
 - timestamps
 
-Valores permitidos para `role`: `professor` e `aluno`.
+`role` aceita `professor` ou `aluno`. O padrão seguro é `aluno`. `is_active` é booleano com padrão `true`.
+
+### Tabela `courses`
+
+Campos:
+
+- `id`
+- `name`
+- `slug`
+- `description`
+- `is_active`
+- timestamps
+
+`slug` é único. Cursos não devem ser apagados quando houver alunos associados.
 
 ### Tabela `student_profiles`
 
-Campos futuros:
+Campos:
 
 - `id`
 - `user_id`
+- `course_id`
 - `rm`
-- `course`
 - `class_name`
 - timestamps
 
 Regras:
 
-- `user_id` relacionado a um usuario aluno;
-- cada aluno deve possuir no maximo um perfil;
-- RM deve ser unico.
+- `user_id` é único;
+- `course_id` referencia `courses`;
+- `rm` é único;
+- exclusões usam restrição para preservar histórico;
+- cada usuário aluno pode ter no máximo um perfil acadêmico.
+
+O banco não verifica sozinho se `user_id` pertence a um usuário com role `aluno`; essa regra deve ser garantida pela aplicação.
 
 ### Tabela `grades`
 
-Campos futuros:
+Campos:
 
 - `id`
-- `student_id`
+- `student_profile_id`
 - `professor_id`
 - `bimester`
 - `concept`
-- `observation`, opcional
+- `observation`
 - timestamps
 
 Regras:
 
 - bimestre entre 1 e 4;
 - conceito entre `I`, `R`, `B` e `MB`;
-- apenas uma nota por aluno em cada bimestre;
-- registro do professor responsavel pelo lancamento.
+- restrição única entre `student_profile_id` e `bimester`;
+- professor responsável fica registrado;
+- exclusões usam restrição para preservar histórico.
 
-Essas tres migrations finais ainda nao foram implementadas nesta etapa.
+## Conceitos de nota
 
-## Seguranca planejada
+Enum `App\Enums\GradeConcept`:
 
-- todas as areas privadas devem utilizar middleware `auth`;
-- rotas administrativas devem ser exclusivas do professor;
-- rotas do aluno devem mostrar apenas dados do usuario autenticado;
-- esconder botoes nao e suficiente para autorizacao;
-- autorizacao deve acontecer no backend;
-- o sistema devera utilizar middleware, policies ou regras equivalentes;
-- aluno nunca podera acessar dados de outro aluno;
-- professor podera operar apenas dentro das funcoes administrativas previstas;
-- contas desativadas nao deverao continuar acessando o sistema;
-- senhas deverao ser armazenadas apenas por hash;
-- todas as entradas deverao ser validadas no backend;
-- formularios mutaveis deverao utilizar protecao CSRF;
-- IDs enviados pelo navegador nao devem ser considerados confiaveis.
+- `I` - Insuficiente
+- `R` - Regular
+- `B` - Bom
+- `MB` - Muito Bom
+
+Não devem ser usadas notas numéricas nem conversão desnecessária dos conceitos para números.
+
+## Relacionamentos
+
+- `User::studentProfile()`
+- `User::gradesGiven()`
+- `Course::studentProfiles()`
+- `StudentProfile::user()`
+- `StudentProfile::course()`
+- `StudentProfile::grades()`
+- `Grade::studentProfile()`
+- `Grade::professor()`
+
+## Middlewares
+
+- `active`: encerra a sessão quando uma conta autenticada está inativa, invalida a sessão, regenera o token CSRF e redireciona para login com mensagem adequada.
+- `role:{perfil}`: bloqueia com HTTP 403 quando o usuário não possui a role exigida.
+
+Autorização deve acontecer no backend; esconder botões na interface não é suficiente.
+
+## Dashboards provisórios
+
+- `/dashboard`: redireciona professor para `professor.dashboard` e aluno para `aluno.dashboard`.
+- `/professor`: painel provisório do professor.
+- `/aluno`: painel provisório do aluno.
+
+Essas telas ainda não são os dashboards finais.
+
+## Seeder do professor
+
+O seeder `ProfessorSeeder` usa:
+
+```env
+SEED_PROFESSOR_NAME="Professor ETEC"
+SEED_PROFESSOR_EMAIL=professor@etec.local
+SEED_PROFESSOR_PASSWORD=alterar-senha
+```
+
+Comando:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+O seeder é idempotente e usa `updateOrCreate`.
+
+## Segurança planejada
+
+- Todas as áreas privadas devem utilizar middleware `auth`.
+- Rotas administrativas devem ser exclusivas do professor.
+- Rotas do aluno devem mostrar apenas dados do usuário autenticado.
+- Contas desativadas não devem continuar acessando o sistema.
+- Senhas devem ser armazenadas apenas por hash.
+- Entradas devem ser validadas no backend.
+- Formulários mutáveis devem utilizar proteção CSRF.
+- IDs enviados pelo navegador não devem ser considerados confiáveis.
 
 ## Views futuras
 
-- Home: pagina institucional inicial da ETEC Zona Leste.
-- Cursos: apresentacao dos cursos.
-- Eventos: eventos da instituicao.
-- Formulario: formulario publico validado e protegido por CSRF.
-- Login: autenticacao dos usuarios.
-- Painel do professor: gerenciamento de alunos e notas.
-- Painel do aluno: consulta dos proprios dados e notas.
-- Fallback: pagina personalizada para rotas inexistentes.
+- Home institucional.
+- Cursos.
+- Eventos.
+- Formulário público validado e protegido por CSRF.
+- Login.
+- Painel final do professor.
+- Painel final do aluno.
+- Fallback personalizada.
 
-## Comentarios no algoritmo
+## Comentários no código
 
-Comentarios devem explicar regras de autorizacao, decisoes de seguranca, regras de notas e comportamentos nao obvios. Nao devem repetir instrucoes evidentes nem aparecer em todas as linhas.
+Comentários devem explicar regras de autorização, decisões de segurança, preservação de histórico, regras de notas e comportamentos não óbvios. Não devem repetir instruções evidentes.
 
 ## GitHub e entrega
 
-O projeto devera ser publicado posteriormente no GitHub sem compactar o projeto. Nao devem ser enviados arquivos ZIP como forma de entrega.
+O projeto deverá ser publicado posteriormente no GitHub sem compactar o projeto. Não devem ser enviados arquivos ZIP como forma de entrega.

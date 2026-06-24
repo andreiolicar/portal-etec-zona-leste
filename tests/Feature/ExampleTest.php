@@ -26,8 +26,8 @@ class ExampleTest extends TestCase
 
     public function test_guest_cannot_access_protected_dashboard(): void
     {
-        $response = $this->get('/dashboard');
-
-        $response->assertRedirect(route('login', absolute: false));
+        $this->get('/dashboard')->assertRedirect(route('login', absolute: false));
+        $this->get('/professor')->assertRedirect(route('login', absolute: false));
+        $this->get('/aluno')->assertRedirect(route('login', absolute: false));
     }
 }

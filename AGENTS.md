@@ -1,10 +1,10 @@
-# Portal ETEC Zona Leste - Instrucoes para Agentes
+# Portal ETEC Zona Leste - Instruções para Agentes
 
 ## Resumo
 
-Projeto academico da disciplina PW3 para construir, em etapas, um portal institucional da ETEC Zona Leste com Laravel.
+Projeto acadêmico da disciplina PW3 para construir, em etapas, um portal institucional da ETEC Zona Leste com Laravel.
 
-Nesta etapa existe apenas a fundacao tecnica: Laravel 12, Breeze com Blade, SQLite, Home minima, dashboard autenticado basico, cadastro publico removido, fallback 404, documentacao e testes iniciais.
+O projeto possui fundação técnica, domínio acadêmico inicial, autorização por perfil, controle de conta ativa, dashboards provisórios e testes de segurança/banco.
 
 ## Stack
 
@@ -19,23 +19,27 @@ Nesta etapa existe apenas a fundacao tecnica: Laravel 12, Breeze com Blade, SQLi
 - Eloquent ORM
 - PHPUnit
 
-Nao substituir por React, Vue, Inertia, Livewire, Bootstrap, Docker, MySQL, PostgreSQL ou autenticacao externa sem autorizacao explicita.
+Não substituir por React, Vue, Inertia, Livewire, Bootstrap, Docker, MySQL, PostgreSQL ou autenticação externa sem autorização explícita.
 
 ## Estrutura esperada
 
-- `app/` para codigo PHP da aplicacao.
+- `app/Enums/` para enums de domínio.
+- `app/Http/Controllers/` para controllers.
+- `app/Http/Middleware/` para middlewares.
+- `app/Models/` para models.
 - `routes/web.php` para rotas web.
 - `resources/views/` para views Blade.
 - `database/migrations/` para migrations.
-- `tests/Feature/` para testes de comportamento HTTP.
+- `database/seeders/` para seeders.
+- `tests/Feature/` para testes de comportamento HTTP e domínio.
 - `docs/PROJECT.md` para requisitos e planejamento.
 - `docs/RULES.md` para regras de desenvolvimento.
 
-## Referencias obrigatorias
+## Referências obrigatórias
 
-- Leia `docs/PROJECT.md` antes de avancar escopo.
-- Leia `docs/RULES.md` antes de alterar codigo.
-- Preserve os requisitos academicos do projeto.
+- Leia `docs/PROJECT.md` antes de avançar escopo.
+- Leia `docs/RULES.md` antes de alterar código.
+- Preserve os requisitos acadêmicos do projeto.
 
 ## Comandos principais
 
@@ -43,7 +47,7 @@ Nao substituir por React, Vue, Inertia, Livewire, Bootstrap, Docker, MySQL, Post
 composer install
 npm install
 php artisan key:generate
-php artisan migrate
+php artisan migrate:fresh --seed
 php artisan serve
 npm run dev
 npm run build
@@ -55,11 +59,14 @@ vendor\bin\pint
 
 - Executar testes ao concluir cada etapa.
 - Informar todos os arquivos alterados.
-- Nao habilitar cadastro publico.
-- Nao trocar o Laravel Breeze.
-- Nao remover protecao CSRF.
-- Nao criar dependencias desnecessarias.
-- Nao avancar alem do escopo solicitado pelo usuario.
-- Nao criar CRUD de alunos, notas ou dashboards finais sem nova instrucao.
-- Nao versionar `.env`, `vendor`, `node_modules`, logs, caches, tokens, chaves ou credenciais.
-- Nao fazer push, publicar remoto, compactar ou criar ZIP sem autorizacao explicita.
+- Não habilitar cadastro público.
+- Não habilitar recuperação pública de senha.
+- Não habilitar perfil padrão editável do Breeze.
+- Não permitir exclusão da própria conta pelo scaffold padrão.
+- Não trocar o Laravel Breeze.
+- Não remover proteção CSRF.
+- Não criar dependências desnecessárias.
+- Não avançar além do escopo solicitado pelo usuário.
+- Não criar CRUD visual de alunos, notas ou dashboards finais sem nova instrução.
+- Não versionar `.env`, `vendor`, `node_modules`, logs, caches, tokens, chaves, SQLite local ou credenciais.
+- Não fazer push, publicar remoto, compactar ou criar ZIP sem autorização explícita.

@@ -1,12 +1,12 @@
 # Portal ETEC Zona Leste
 
-Projeto academico da disciplina PW3 para construcao gradual de um site institucional da ETEC Zona Leste com Laravel.
+Projeto acadêmico da disciplina PW3 para construção gradual de um portal institucional da ETEC Zona Leste com Laravel.
 
 ## Objetivo
 
-O objetivo final e entregar um portal com paginas publicas, autenticacao, areas autenticadas para professor e aluno, e backend para gerenciamento e consulta de notas bimestrais por conceito.
+O objetivo final é entregar um portal com páginas públicas, autenticação, áreas autenticadas para professor e aluno, e backend para gerenciamento e consulta de notas bimestrais por conceito.
 
-Nesta etapa, somente a fundacao tecnica foi criada. O sistema completo de alunos, perfis academicos, cursos, eventos, formulario final e notas ainda nao foi implementado.
+O CRUD visual de alunos e notas ainda não foi implementado. A Etapa 2 criou a fundação do domínio acadêmico, autorização por perfil e banco de dados.
 
 ## Stack
 
@@ -20,7 +20,7 @@ Nesta etapa, somente a fundacao tecnica foi criada. O sistema completo de alunos
 - Eloquent ORM
 - PHPUnit
 
-Nao fazem parte desta stack: React, Vue, Inertia, Livewire, Docker, Sail como ambiente obrigatorio, MySQL, PostgreSQL, Bootstrap ou autenticacao externa.
+Não fazem parte desta stack: React, Vue, Inertia, Livewire, Docker, Sail como ambiente obrigatório, MySQL, PostgreSQL, Bootstrap ou autenticação externa.
 
 ## Requisitos locais
 
@@ -29,26 +29,18 @@ Nao fazem parte desta stack: React, Vue, Inertia, Livewire, Docker, Sail como am
 - Node.js
 - npm
 - Git
-- Extensoes PHP necessarias ao Laravel e SQLite, incluindo `PDO`, `pdo_sqlite`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype` e `fileinfo`.
+- Extensões PHP necessárias ao Laravel e SQLite, incluindo `PDO`, `pdo_sqlite`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype` e `fileinfo`.
 
-## Instalacao
+## Instalação
 
 ```bash
 composer install
 npm install
-```
-
-Crie o arquivo de ambiente local:
-
-```bash
 copy .env.example .env
+php artisan key:generate
 ```
 
-No Linux/macOS, use:
-
-```bash
-cp .env.example .env
-```
+No Linux/macOS, use `cp .env.example .env`.
 
 Configure no `.env` local:
 
@@ -63,45 +55,44 @@ APP_TIMEZONE=America/Sao_Paulo
 DB_CONNECTION=sqlite
 ```
 
-Crie o banco SQLite local se ele ainda nao existir:
+Crie o banco SQLite local se ele ainda não existir:
 
 ```bash
 type nul > database\database.sqlite
 ```
 
-No Linux/macOS, use:
+No Linux/macOS:
 
 ```bash
 touch database/database.sqlite
 ```
 
-Gere a chave da aplicacao:
+Execute as migrations com o professor de desenvolvimento:
 
 ```bash
-php artisan key:generate
+php artisan migrate:fresh --seed
 ```
 
-Execute as migrations padrao:
+## Professor de desenvolvimento
 
-```bash
-php artisan migrate
+O seeder usa variáveis do `.env`:
+
+```env
+SEED_PROFESSOR_NAME="Professor ETEC"
+SEED_PROFESSOR_EMAIL=professor@etec.local
+SEED_PROFESSOR_PASSWORD=alterar-senha
 ```
 
-## Execucao
+Essas credenciais são apenas para ambiente local de desenvolvimento. Não use dados pessoais reais.
 
-Servidor Laravel:
+## Execução
 
 ```bash
 php artisan serve
-```
-
-Frontend em desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-Build de producao dos assets:
+Build de produção dos assets:
 
 ```bash
 npm run build
@@ -113,62 +104,103 @@ Testes:
 php artisan test
 ```
 
-Formatacao:
+Formatação:
 
 ```bash
 vendor\bin\pint
 ```
 
-## Perfis planejados
+## Domínio implementado
 
-O sistema final tera dois tipos de usuario no dominio e no banco:
+Enums:
 
-- `professor`
-- `aluno`
+- `App\Enums\UserRole`: `professor`, `aluno`
+- `App\Enums\GradeConcept`: `I`, `R`, `B`, `MB`
 
-O professor podera futuramente acessar um painel administrativo, cadastrar alunos, editar dados, definir senha inicial, redefinir senha de aluno, desativar conta de aluno e gerenciar notas bimestrais.
+Tabelas:
 
-O aluno podera futuramente acessar apenas seus proprios dados, RM, curso, turma, notas e conceitos. O aluno nao podera criar usuarios, acessar painel de professor, editar notas ou consultar dados de outro aluno.
+- `users`: recebeu `role` e `is_active`
+- `courses`
+- `student_profiles`
+- `grades`
+
+Relacionamentos principais:
+
+- `User::studentProfile()`
+- `User::gradesGiven()`
+- `Course::studentProfiles()`
+- `StudentProfile::user()`
+- `StudentProfile::course()`
+- `StudentProfile::grades()`
+- `Grade::studentProfile()`
+- `Grade::professor()`
+
+## Autorização
+
+Middlewares:
+
+- `active`: encerra a sessão de usuário inativo e redireciona para login.
+- `role:professor`: permite apenas professor.
+- `role:aluno`: permite apenas aluno.
+
+Dashboards provisórios:
+
+- `/dashboard`: redireciona conforme a role autenticada.
+- `/professor`: painel provisório do professor.
+- `/aluno`: painel provisório do aluno.
+
+## Autenticação
+
+Mantido:
+
+- login;
+- logout;
+- sessão;
+- CSRF;
+- confirmação de senha autenticada do Breeze.
+
+Removido/desabilitado:
+
+- cadastro público;
+- recuperação pública de senha;
+- perfil padrão editável;
+- exclusão da própria conta.
 
 ## Notas planejadas
 
-As notas serao registradas por bimestre usando conceitos:
+As notas são registradas por bimestre usando conceitos:
 
 - `I` - Insuficiente
 - `R` - Regular
 - `B` - Bom
 - `MB` - Muito Bom
 
-Nao serao usadas notas numericas. Cada aluno podera ter no maximo uma nota por bimestre, regra que devera ser protegida por validacao da aplicacao e restricao unica no banco de dados.
+Não serão usadas notas numéricas. A tabela `grades` possui restrição única para impedir duas notas do mesmo aluno no mesmo bimestre.
 
 ## Estado atual
 
-Implementado nesta etapa:
+Implementado:
 
-- Laravel 12 criado em `portal-etec-zona-leste`
-- Breeze com Blade instalado
-- Login, logout, recuperacao de senha, confirmacao de senha e perfil basico preservados
-- Cadastro publico desabilitado
-- SQLite configurado
-- Locale `pt_BR` e timezone `America/Sao_Paulo`
-- Home minima
-- Dashboard autenticado padrao do Breeze
-- Rota fallback com view 404 simples
-- Documentacao inicial em `docs/PROJECT.md`, `docs/RULES.md` e `AGENTS.md`
-- Testes minimos da fundacao
+- Laravel 12 com Breeze Blade.
+- SQLite configurado.
+- Git local inicializado.
+- Roles `professor` e `aluno`.
+- Controle de conta ativa.
+- Migrations do domínio acadêmico.
+- Models, factories e relacionamentos.
+- Seeder idempotente do professor.
+- Middlewares de autorização.
+- Dashboards provisórios.
+- Testes de autenticação, autorização, conta inativa, banco e seeder.
 
-## Pendencias
+Ainda pendente:
 
-- CRUD de alunos
-- Dashboard final do professor
-- Dashboard final do aluno
-- Lancamento e edicao de notas
-- Migrations finais de `student_profiles` e `grades`
-- Paginas finais de Cursos, Eventos e Formulario
-- Conteudo institucional final
-- Autorizacao completa por perfil
-- Seeder controlado do professor
-- Screenshots das views finais
-- Publicacao posterior no GitHub sem compactar o projeto
-
-As screenshots serao adicionadas quando as views finais forem concluidas.
+- CRUD visual de alunos.
+- Dashboard final do professor.
+- Dashboard final do aluno.
+- Lançamento visual de notas.
+- Edição visual de notas.
+- Páginas finais de Cursos, Eventos e Formulário.
+- Conteúdo institucional final.
+- Screenshots das views finais.
+- Publicação posterior no GitHub sem compactar o projeto.

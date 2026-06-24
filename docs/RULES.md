@@ -1,32 +1,37 @@
 # Regras de Desenvolvimento
 
-- Seguir as convencoes do Laravel.
+- Seguir as convenções do Laravel.
 - Utilizar controllers para fluxos HTTP relevantes.
-- Utilizar models para entidades do dominio.
-- Utilizar migrations para alteracoes de banco de dados.
-- Utilizar Form Requests para formularios relevantes.
+- Utilizar models para entidades do domínio.
+- Utilizar migrations para alterações de banco de dados.
+- Utilizar Form Requests para formulários relevantes.
 - Utilizar Blade Templates.
 - Utilizar rotas nomeadas.
-- Nao colocar regras de negocio complexas nas views.
-- Evitar codigo duplicado.
+- Não colocar regras de negócio complexas nas views.
+- Evitar código duplicado.
 - Proteger rotas privadas com middleware `auth`.
-- Usar `@csrf` em formularios mutaveis.
+- Usar `@csrf` em formulários mutáveis.
 - Validar dados no backend.
-- Aplicar autorizacao no backend.
+- Aplicar autorização no backend.
 - Impedir acesso cruzado entre alunos.
-- Nao confiar em IDs recebidos do navegador.
-- Nao excluir definitivamente alunos se isso apagar historico.
-- Preferir desativacao de conta quando houver historico associado.
-- Usar comentarios somente para explicar regras nao obvias.
-- Nao adicionar comentarios redundantes em todas as linhas.
+- Não confiar em IDs recebidos do navegador.
+- Não excluir definitivamente alunos se isso apagar histórico.
+- Preferir desativação de conta quando houver histórico associado.
+- Usar comentários somente para explicar regras não óbvias.
+- Não adicionar comentários redundantes em todas as linhas.
 - Manter a interface responsiva.
-- Nao usar gradientes.
-- Nao usar bibliotecas sem necessidade.
-- Nao modificar o escopo sem autorizacao.
-- Nao declarar testes como aprovados sem executa-los.
-- Fazer mudancas pequenas e auditaveis.
+- Não usar gradientes.
+- Não usar bibliotecas sem necessidade.
+- Não modificar o escopo sem autorização.
+- Não declarar testes como aprovados sem executá-los.
+- Fazer mudanças pequenas e auditáveis.
 - Executar testes ao terminar cada etapa.
-- Manter cadastro publico desabilitado.
-- Nao trocar o Breeze por outra stack de autenticacao.
-- Nao remover protecao CSRF.
-- Preservar os requisitos academicos registrados em `docs/PROJECT.md`.
+- Manter cadastro público desabilitado.
+- Manter recuperação pública de senha desabilitada.
+- Manter perfil padrão editável do Breeze desabilitado.
+- Não permitir exclusão da própria conta pelo scaffold padrão.
+- Não trocar o Laravel Breeze.
+- Não remover proteção CSRF.
+- Usar `App\Enums\UserRole` e `App\Enums\GradeConcept` em vez de strings mágicas repetidas.
+- Proteger rotas por role no backend com middleware, policy ou regra equivalente.
+- Preservar os requisitos acadêmicos registrados em `docs/PROJECT.md`.

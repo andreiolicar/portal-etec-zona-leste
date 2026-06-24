@@ -2,10 +2,13 @@
 
 namespace Tests\Feature\Auth;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_registration_screen_is_not_accessible(): void
     {
         $response = $this->get('/register');
@@ -24,5 +27,6 @@ class RegistrationTest extends TestCase
 
         $this->assertGuest();
         $response->assertStatus(405);
+        $this->assertDatabaseCount('users', 0);
     }
 }

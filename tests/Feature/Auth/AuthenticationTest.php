@@ -19,7 +19,7 @@ class AuthenticationTest extends TestCase
 
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->aluno()->create();
 
         $response = $this->post('/login', [
             'email' => $user->email,
@@ -44,11 +44,24 @@ class AuthenticationTest extends TestCase
 
     public function test_users_can_logout(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->aluno()->create();
 
         $response = $this->actingAs($user)->post('/logout');
 
         $this->assertGuest();
         $response->assertRedirect('/');
+    }
+
+    public function test_public_password_recovery_is_not_available(): void
+    {
+        $this->get('/forgot-password')->assertNotFound();
+        $this->get('/reset-password/token-local')->assertNotFound();
+    }
+
+    public function test_default_profile_editing_is_not_available(): void
+    {
+        $user = User::factory()->aluno()->create();
+
+        $this->actingAs($user)->get('/profile')->assertNotFound();
     }
 }
