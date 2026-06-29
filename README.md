@@ -184,6 +184,110 @@ As notas são registradas por bimestre usando conceitos:
 
 Não são usadas notas numéricas. A tabela `grades` possui restrição única para impedir duas notas do mesmo aluno no mesmo bimestre.
 
+## Capturas de tela
+
+As capturas abaixo foram geradas em ambiente local com dados exclusivamente demonstrativos.
+
+### Páginas públicas
+
+#### Página inicial
+
+Apresentação do portal, acessos principais e conceitos de notas.
+
+![Página inicial](docs/screenshots/home.png)
+
+#### Cursos
+
+Relação dos cursos ativos cadastrados para demonstração.
+
+![Página de cursos](docs/screenshots/cursos.png)
+
+#### Eventos
+
+Agenda demonstrativa com os eventos publicados e ordenados por data.
+
+![Página de eventos](docs/screenshots/eventos.png)
+
+#### Formulário
+
+Formulário público de contato com validação e proteção CSRF.
+
+![Formulário público](docs/screenshots/formulario.png)
+
+### Autenticação
+
+#### Login
+
+Entrada única para professores e alunos, sem cadastro público.
+
+![Página de login](docs/screenshots/login.png)
+
+### Área do professor
+
+#### Painel do professor
+
+Resumo das contas de alunos e acesso às funções administrativas.
+
+![Painel do professor](docs/screenshots/painel-professor.png)
+
+#### Listagem de alunos
+
+Consulta de alunos com pesquisa, situação da conta e ações de gerenciamento.
+
+![Listagem de alunos](docs/screenshots/lista-alunos.png)
+
+#### Cadastro de aluno
+
+Cadastro de usuário e perfil acadêmico com confirmação de senha.
+
+![Cadastro de aluno](docs/screenshots/cadastro-aluno.png)
+
+#### Detalhes do aluno
+
+Visualização dos dados acadêmicos e dos quatro bimestres.
+
+![Detalhes do aluno](docs/screenshots/detalhes-aluno.png)
+
+#### Edição do aluno
+
+Atualização de nome, e-mail, RM, curso e turma.
+
+![Edição do aluno](docs/screenshots/edicao-aluno.png)
+
+#### Redefinição de senha
+
+Fluxo administrativo para redefinir a senha inicial do aluno.
+
+![Redefinição de senha](docs/screenshots/redefinicao-senha.png)
+
+#### Notas bimestrais
+
+Lançamento e visualização dos conceitos `I`, `R`, `B` e `MB`.
+
+![Notas do aluno](docs/screenshots/notas-aluno.png)
+
+#### Mensagens recebidas
+
+Consulta protegida das mensagens enviadas pelo formulário público.
+
+![Mensagens recebidas](docs/screenshots/mensagens.png)
+
+### Área do aluno
+
+#### Painel do aluno
+
+Consulta restrita aos próprios dados acadêmicos e conceitos bimestrais.
+
+![Painel do aluno](docs/screenshots/painel-aluno.png)
+
+### Tratamento de erros
+
+#### Página não encontrada
+
+Fallback personalizado para endereços inexistentes, com resposta HTTP 404.
+
+![Página de erro 404](docs/screenshots/erro-404.png)
+
 ## Estado atual
 
 Implementado:
@@ -197,9 +301,8 @@ Implementado:
 - Formulário público com persistência em `contact_messages`.
 - Consulta protegida de mensagens para professor.
 - Testes de autenticação, autorização, banco, alunos, notas e páginas públicas.
+- Views finais revisadas e documentadas com capturas de tela reais.
 
 Ainda pendente:
 
-- Revisão visual final.
-- Screenshots das views finais.
 - Publicação posterior no GitHub sem compactar o projeto.
